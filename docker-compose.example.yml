@@ -1,0 +1,29 @@
+# Example compose file for running caia-hourly-reporter standalone.
+# Adjust env vars / network names for your own CAIA deployment; secrets are
+# never committed here (see README "Configuration" section).
+services:
+  caia-hourly-reporter:
+    build: .
+    image: ghcr.io/prakashgbid/caia-hourly-reporter:0.1.0
+    container_name: caia-hourly-reporter
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9111:9110"
+    environment:
+      - JIRA_BASE_URL=https://your-org.atlassian.net
+      - JIRA_PROJECT_KEY=YOURPROJ
+      - ATLASSIAN_EMAIL=
+      - ATLASSIAN_API_TOKEN=
+      - TOKEN_TRACKER_URL=http://caia-token-tracker:9109
+      - DISCORD_WEBHOOK_URL=
+      - HOURLY_REPORTER_TARGET_PER_HOUR=100
+      - MATRIX_VIEW_URL=http://matrix-view.internal/api/matrix/snapshot
+      - MATRIX_SNAPSHOT_MAX_AGE_SECONDS=3600
+      - SCHEDULER_URL=http://caia-scheduler:9150
+      - FABLE_SECTION_DOW=4
+      - FABLE_SECTION_HOUR=15
+    networks: [caia-network]
+
+networks:
+  caia-network:
+    external: true
