@@ -32,7 +32,7 @@ Repository = "https://github.com/prakashgbid/caia-hourly-reporter"
 Issues = "https://github.com/prakashgbid/caia-hourly-reporter/issues"
 
 [project.optional-dependencies]
-dev = ["pytest==8.3.3", "pytest-mock==3.14.0", "pytest-cov>=5.0.0", "ruff>=0.6.0", "mypy>=1.11.0"]
+dev = ["pytest==9.0.3", "pytest-mock==3.14.0", "pytest-cov>=5.0.0", "ruff>=0.6.0", "mypy>=1.11.0"]
 # Reserved for future direct integrations -- not wired in yet (see README's
 # "Cross-repo CAIA dependencies" section for the rationale, same policy as
 # caia-scheduler/caia-dispatch-status).
